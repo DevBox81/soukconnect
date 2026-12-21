@@ -1,6 +1,8 @@
 """Fonctions utilitaires partagées par tout le projet."""
 
 from decimal import ROUND_HALF_UP, Decimal
+import re
+import unicodedata
 
 CENTIME = Decimal("0.01")
 
@@ -15,3 +17,13 @@ def formater_prix(montant: Decimal) -> str:
     texte = f"{arrondir(montant):,.2f}"  # "1,249.50" (format anglais)
     texte = texte.replace(",", " ").replace(".", ",")  # "1 249,50" (format français)
     return f"{texte} DH"
+
+def sans_accents(texte: str) -> str:
+    """« Théière en cuivre » → « Theiere en cuivre » : comparer sans les accents."""
+    decompose = unicodedata.normalize("NFD", texte)
+    return "".join(c for c in decompose if unicodedata.category(c) != "Mn")
+
+
+def mots_normalises(texte: str) -> list[str]:
+    """« L'Huile d'Argan » → ['l', 'huile', 'd', 'argan'] : minuscules, sans accents."""
+    return re.findall(r"[a-z0-9]+", sans_accents(texte).lower())
