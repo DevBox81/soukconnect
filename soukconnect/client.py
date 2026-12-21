@@ -40,5 +40,4 @@ class Client:
         return hash(self._email)
 
     def __repr__(self):
-        return (f"Client({self._nom!r}, {self._email!r}, "
-                f"{self._ville!r}, est_pro={self._est_pro})")
+        return f"Client({self._nom!r}, {self._email!r}, {self._ville!r}, est_pro={self._est_pro})"
