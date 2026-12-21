@@ -35,3 +35,7 @@ class TransitionInterdite(ErreurSoukConnect):
 
 class PaiementRefuse(ErreurSoukConnect):
     """Le moyen de paiement a refusé le montant."""
+
+
+class CodePromoInvalide(ErreurSoukConnect):
+    """Le code promo est expiré ou le montant minimum n'est pas atteint."""
