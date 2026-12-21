@@ -1,0 +1,4 @@
+n,hauteur_arbre,construction_arbre_ms,lineaire_ms,arbre_ms,dichotomie_ms
+1000,23,19.2,0.55835,0.01822,0.00266
+10000,30,173.8,4.82655,0.0236,0.00531
+100000,39,1851.9,61.85015,0.01571,0.00437
