@@ -1,0 +1,8 @@
+.venv/
+.git/
+__pycache__/
+.pytest_cache/
+htmlcov/
+tests/
+mesures/
+docs/

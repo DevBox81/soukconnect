@@ -26,3 +26,6 @@ branch = true
 [tool.coverage.report]
 show_missing = true
 fail_under = 80
+
+[tool.ruff.lint.per-file-ignores]
+"soukconnect/donnees_demo.py" = ["E501"]  # catalogue de démonstration : lignes de données longues
